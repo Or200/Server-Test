@@ -27,18 +27,12 @@ def caesar_uncipher(text: str, offset: int):
             uncipher_text += chr(ord(char) - offset)
     return uncipher_text
 
-
 def fence_cipher(text: str):
-    l1 = []
-    l2 = []
-    cng_text = list(text)
-    for i, v in enumerate(cng_text):
-        if i % 2 == 0:
-            l1.append(v)
-        else:
-            l2.append(v)
-    return("".join(l1) + "".join(l2))
-
+    cng_text = ""
+    for i in range(2):
+        for j in range(i, len(text), 2):
+            cng_text += text[j]
+    return cng_text
 
 def fence_uncipher(text: str):
     uncipher_text = ""
@@ -62,3 +56,6 @@ def fence_uncipher(text: str):
 
     return uncipher_text
 
+def save_name(name: str):
+    with open ("names.txt", "a") as f:
+        f.write(f"{name}\n")
